@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffebee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden; /* Evita que aparezcan barras de desplazamiento por los corazones */
+        }
+
+        /* Contenedor principal */
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* Un poco transparente para ver los corazones detrás */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            position: relative;
+            z-index: 10; /* Asegura que el cuadro esté por encima de los corazones */
+        }
+
+        h1 { color: #d32f2f; }
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px 0;
+            border: 2px solid #ffcdd2;
+            border-radius: 10px;
+            outline: none;
+        }
+        button {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+        button:hover { 
+            background-color: #f50057; 
+            transform: scale(1.05);
+        }
+        .hidden { display: none; }
+
+        /* Estilos de los corazones flotantes */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: #ff4081;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="paso-contrasena">
+        <h1>¡Hola, Nicole! ❤️</h1>
+        <p>Introduce nuestra clave secreta, es una palabra de 4 letras, todo en mayúscula:</p>
+        <input type="password" id="input-pass" placeholder="Tu contraseña...">
+        <br><br>
+        <button onclick="verificarPassword()">Entrar</button>
+    </div>
+
+    <div id="paso-pregunta" class="hidden">
+        <h1>San Valentín 🌹</h1>
+        <p>Has desbloqueado el mensaje especial...</p>
+        <h2>¿Quieres ser mi cita este 14 de febrero?</h2>
+        <button onclick="responder('SÍ')">¡SÍ! 😍</button>
+        <button onclick="responder('SÍ')">¡¿Te me estás insinuando?! ❤️</button>
+    </div>
+
+    <div id="paso-final" class="hidden">
+        <h1 id="mensaje-final"></h1>
+        <p>¡Prometo que la vamos a pasar muy bien!</p>
+        <span style="font-size: 40px;">✨🌹🥂✨</span>
+    </div>
+</div>
+
+<script>
+    // --- 1. CONFIGURA TU CONTRASEÑA AQUÍ ---
+    const MI_PASS_SECRETA = "MUAK"; 
+
+    // --- 2. LÓGICA DE NAVEGACIÓN ---
+    function verificarPassword() {
+        const input = document.getElementById('input-pass').value;
+        if (input === MI_PASS_SECRETA) {
+            document.getElementById('paso-contrasena').classList.add('hidden');
+            document.getElementById('paso-pregunta').classList.remove('hidden');
+        } else {
+            alert("¡Esa no es la clave, intenta de nuevo! ❤️");
+        }
+    }
+
+    function responder(respuesta) {
+        document.getElementById('paso-pregunta').classList.add('hidden');
+        document.getElementById('paso-final').classList.remove('hidden');
+        document.getElementById('mensaje-final').innerText = "¡Dijo que " + respuesta + "! 🎉";
+    }
+
+    // --- 3. GENERADOR DE CORAZONES ---
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        
+        // Posición horizontal aleatoria
+        heart.style.left = Math.random() * 100 + "vw";
+        
+        // Tamaño aleatorio
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        
+        // Velocidad aleatoria (entre 3 y 8 segundos)
+        heart.style.animationDuration = Math.random() * 5 + 3 + "s";
+        
+        // Opacidad aleatoria
+        heart.style.opacity = Math.random();
+
+        document.body.appendChild(heart);
+
+        // Borrar el corazón después de que termine la animación para no saturar la memoria
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+
+    // Crear un corazón cada 300 milisegundos
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
